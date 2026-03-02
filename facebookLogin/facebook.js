@@ -4,9 +4,9 @@ const FacebookStrategy = require("passport-facebook").Strategy;
 passport.use(
   new FacebookStrategy(
     {
-      clientID: "1948289372616113",
-      clientSecret: "b6b68e303ce010de85fc13c46653cee0",
-      callbackURL: "http://localhost:3000/auth/facebook/callback",
+      clientID: process.env.FACEBOOK_CLIENT_ID,
+      clientSecret: process.env.FACEBOOK_CLIENT_SECRET,
+      callbackURL: process.env.FACEBOOK_CALLBACK_URL,
       enableProof: false,
     },
     function (accessToken, refreshToken, profile, done) {
